@@ -1,1 +1,47 @@
+{
+ "name": "Build APK",
+ "on": {
+  "push": {},
+  "workflow_dispatch": {}
+ },
+ "permissions": {
+  "contents": "write"
+ },
+ "jobs": {
+  "build": {
+   "runs-on": "ubuntu-latest",
+   "steps": [
+    {
+     "uses": "actions/setup-java@v4",
+     "with": {
+      "distribution": "temurin",
+      "java-version": "17"
+     }
+    },
+    {
+     "uses": "gradle/actions/setup-gradle@v4",
+     "with": {
+      "gradle-version": "8.9"
+     }
+    },
+    {
+     "name": "Criar projeto",
+     "run": "echo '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' | base64 -d | tar xz"
+    },
+    {
+     "name": "Compilar",
+     "working-directory": "proj",
+     "run": "gradle assembleDebug --no-daemon"
+    },
+    {
+     "name": "Publicar APK",
+     "env": {
+      "GH_TOKEN": "${{ github.token }}"
+     },
+     "run": "gh release create \"v${{ github.run_number }}\" proj/app/build/outputs/apk/debug/app-debug.apk --repo \"$GITHUB_REPOSITORY\" --target \"$GITHUB_SHA\" --title \"Floating Keys v${{ github.run_number }}\" --notes \"APK pronto para instalar.\""
+    }
+   ]
+  }
+ }
+}
 
